@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>JOB-PILOT · Онлайн-пульт откликов</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-sent: #121815;
+      --border: #262b36;
+      --border-sent: #1f4d36;
+      --text: #e8ecf3;
+      --muted: #9aa4b2;
+      --accent: #4f8cff;
+      --accent-hover: #3b76e8;
+      --tg: #2aabee;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .sub { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+    .sub a { color: var(--accent); text-decoration: none; }
+    .sub a:hover { text-decoration: underline; }
+    .funnel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      background: #121620;
+      border: 1px solid #222938;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e2432;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .pill-hot { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .pill-green { background: rgba(34,197,94,0.14); color: #86efac; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .counter {
+      background: #1e2430;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .counter span { color: var(--green); }
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #222733;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, .btn:hover { background: #2b3242; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-tg { background: rgba(42,171,238,0.15); border-color: rgba(42,171,238,0.45); color: #7dd3fc; }
+    .btn-tg:hover { background: rgba(42,171,238,0.25); }
+    .btn-green { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .btn-green:hover { background: rgba(34,197,94,0.26); }
+    .wave-tabs, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .wave-tabs { margin-bottom: 10px; }
+    .tab-btn.active, .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .wave-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .toggle-hide {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .grid { display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, opacity 0.2s, background 0.2s;
+    }
+    .card.sent { background: var(--card-sent); border-color: var(--border-sent); opacity: 0.72; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #232836;
+      color: #cbd5e1;
+    }
+    .badge-hh { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .badge-tg { background: rgba(42,171,238,0.18); color: #7dd3fc; }
+    .badge-fl { background: rgba(168,85,247,0.18); color: #d8b4fe; }
+    .badge-budget { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .card-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .card-company { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .check-bar {
+      background: #121620;
+      border: 1px solid #232a38;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #b7c4d6;
+      margin-bottom: 10px;
+    }
+    .sent-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e232e;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      user-select: none;
+    }
+    .card.sent .sent-label {
+      background: rgba(34,197,94,0.15);
+      border-color: rgba(34,197,94,0.45);
+      color: #86efac;
+    }
+    .sent-label input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #0d1016;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .foot-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>JOB-PILOT · Онлайн-пульт</h1>
+          <div class="sub" id="subLine">Загрузка данных...</div>
+        </div>
+        <div class="actions">
+          <div class="counter">В волне: <span id="sentCount">0</span> / <span id="totalCount">0</span></div>
+          <button class="btn-green" id="copyReportBtn">📋 Отчёт об отправленных</button>
+          <button id="reloadBtn" title="Подтянуть свежий data.json">🔄 Обновить</button>
+        </div>
+      </div>
+      <div class="funnel-bar" id="funnelBar"></div>
+      <div class="wave-tabs" id="waveTabs"></div>
+      <div class="filters" id="filters"></div>
+    </header>
+    <main class="grid" id="cards">
+      <div class="empty">Загружаю свежие вакансии...</div>
+    </main>
+  </div>
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const STORAGE_KEY = 'jp_desk_sent_v1';
+    let STATE = null;
+    let currentWaveId = null;
+    let currentFilter = 'all';
+    let hideSent = false;
+    let sentMap = {};
+
+    try { sentMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+    function saveSent() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sentMap)); } catch (e) {} }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label); } catch (e) { alert('Не удалось скопировать'); }
+      document.body.removeChild(ta);
+    }
+
+    function getActiveWave() {
+      if (!STATE || !STATE.waves || !STATE.waves.length) return null;
+      return STATE.waves.find(w => w.id === currentWaveId) || STATE.waves[0];
+    }
+
+    function renderHeader() {
+      const vitrina = STATE.vitrinaUrl || 'https://duongdinhbaouimq34317-cpu.github.io/content-vitrina/';
+      document.getElementById('subLine').innerHTML =
+        `Обновлено: <strong>${STATE.updatedAt || '—'}</strong> · ` +
+        `Витрина: <a href="${vitrina}" target="_blank">content-vitrina</a> · ` +
+        `<a href="${vitrina}#articles" target="_blank">#articles</a> · ` +
+        `Контакт: <strong>${STATE.telegramHandle || '@Eugene_Urman'}</strong>`;
+
+      const f = STATE.funnel || {};
+      const hotHtml = (f.hotDialogs || []).map(d =>
+        `<span class="pill pill-hot">🔥 ${d.company}: ${d.status}</span>`
+      ).join('');
+      document.getElementById('funnelBar').innerHTML =
+        `<span class="pill">Отправлено всего: ${f.sentTotal ?? 0}</span>` +
+        `<span class="pill pill-green">В игре: ${f.inPlay ?? 0}</span>` +
+        hotHtml;
+
+      const wave = getActiveWave();
+      const tabsRoot = document.getElementById('waveTabs');
+      tabsRoot.innerHTML = '';
+      (STATE.waves || []).forEach(w => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (wave && w.id === wave.id ? ' active' : '');
+        btn.textContent = `${w.label} (${(w.items || []).length})`;
+        btn.addEventListener('click', () => {
+          currentWaveId = w.id;
+          currentFilter = 'all';
+          renderAll();
+        });
+        tabsRoot.appendChild(btn);
+      });
+      if (wave && wave.note) {
+        const note = document.createElement('span');
+        note.className = 'wave-note';
+        note.textContent = wave.note;
+        tabsRoot.appendChild(note);
+      }
+    }
+
+    function renderFilters(items) {
+      const root = document.getElementById('filters');
+      root.innerHTML = '';
+      const defs = [
+        { key: 'all', label: 'Все', count: items.length },
+        { key: 'src:Telegram', label: 'Telegram', count: items.filter(i => i.source === 'Telegram').length },
+        { key: 'src:hh.ru', label: 'hh.ru', count: items.filter(i => i.source === 'hh.ru').length },
+        { key: 'src:Хабр Фриланс', label: 'Фриланс', count: items.filter(i => i.source === 'Хабр Фриланс').length },
+        { key: 'cat:factory', label: 'Контент-завод / UGC', count: items.filter(i => i.category === 'factory').length },
+        { key: 'cat:smm', label: 'SMM / Соцсети', count: items.filter(i => i.category === 'smm').length },
+        { key: 'cat:editorial', label: 'Редактура / Копирайтинг', count: items.filter(i => i.category === 'editorial').length }
+      ];
+      defs.forEach(d => {
+        if (d.key !== 'all' && d.count === 0) return;
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (currentFilter === d.key ? ' active' : '');
+        btn.textContent = `${d.label} (${d.count})`;
+        btn.addEventListener('click', () => {
+          currentFilter = d.key;
+          renderAll();
+        });
+        root.appendChild(btn);
+      });
+
+      const label = document.createElement('label');
+      label.className = 'toggle-hide';
+      label.innerHTML = `<input type="checkbox" ${hideSent ? 'checked' : ''} /> Скрыть отправленные`;
+      label.querySelector('input').addEventListener('change', e => {
+        hideSent = e.target.checked;
+        renderCards();
+      });
+      root.appendChild(label);
+    }
+
+    function matchesFilter(v) {
+      if (currentFilter === 'all') return true;
+      if (currentFilter.startsWith('src:')) return v.source === currentFilter.slice(4);
+      if (currentFilter.startsWith('cat:')) return v.category === currentFilter.slice(4);
+      return true;
+    }
+
+    function renderCards() {
+      const wave = getActiveWave();
+      const items = wave ? (wave.items || []) : [];
+      document.getElementById('sentCount').textContent = items.filter(v => sentMap[v.id]).length;
+      document.getElementById('totalCount').textContent = items.length;
+
+      const root = document.getElementById('cards');
+      root.innerHTML = '';
+      const visible = items.filter(v => matchesFilter(v) && !(hideSent && sentMap[v.id]));
+
+      if (!visible.length) {
+        root.innerHTML = '<div class="empty">По текущему фильтру вакансий нет (или все уже отмечены как отправленные).</div>';
+        return;
+      }
+
+      visible.forEach((v, idx) => {
+        const isSent = !!sentMap[v.id];
+        const card = document.createElement('section');
+        card.className = 'card' + (isSent ? ' sent' : '');
+
+        let srcClass = 'badge-hh';
+        if (v.source === 'Telegram') srcClass = 'badge-tg';
+        else if (v.source === 'Хабр Фриланс') srcClass = 'badge-fl';
+
+        const budgetBadge = v.budget && v.budget !== 'не указан'
+          ? `<span class="badge badge-budget">${v.budget}</span>` : '';
+        const primaryBtnClass = v.source === 'Telegram' ? 'btn btn-tg' : 'btn btn-primary';
+        const postBtn = v.postUrl && v.postUrl !== v.applyUrl
+          ? `<a class="btn" href="${v.postUrl}" target="_blank">Пост-источник</a>` : '';
+
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <div class="badges">
+                <span class="badge ${srcClass}">${v.source || 'hh.ru'}</span>
+                <span class="badge">${v.categoryLabel || ''}</span>
+                ${budgetBadge}
+              </div>
+              <h2 class="card-title">${idx + 1}. ${v.title}</h2>
+              <div class="card-company">${v.company}</div>
+            </div>
+            <label class="sent-label">
+              <input type="checkbox" ${isSent ? 'checked' : ''} />
+              Отправлено
+            </label>
+          </div>
+          ${v.check ? `<div class="check-bar">✓ ${v.check}</div>` : ''}
+          <textarea></textarea>
+          <div class="card-foot">
+            <div class="foot-left">
+              <a class="${primaryBtnClass}" href="${v.applyUrl || v.url}" target="_blank">${v.applyLabel || '↗️ Откликнуться'}</a>
+              ${postBtn}
+              <button class="copy-btn">📋 Копировать текст</button>
+            </div>
+            <span style="font-size:12px;color:var(--muted);">ID: ${v.id}</span>
+          </div>
+        `;
+
+        const ta = card.querySelector('textarea');
+        ta.value = v.letter || '';
+        ta.addEventListener('input', () => { v.letter = ta.value; });
+
+        card.querySelector('input[type="checkbox"]').addEventListener('change', e => {
+          sentMap[v.id] = e.target.checked;
+          saveSent();
+          renderCards();
+        });
+
+        card.querySelector('.copy-btn').addEventListener('click', () => {
+          copyText(ta.value, `Текст для «${v.company}» скопирован`);
+        });
+
+        root.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderHeader();
+      const wave = getActiveWave();
+      renderFilters(wave ? (wave.items || []) : []);
+      renderCards();
+    }
+
+    async function loadData(showMsg = false) {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        STATE = await res.json();
+        if (!currentWaveId) currentWaveId = STATE.activeWave || (STATE.waves[0] && STATE.waves[0].id);
+        renderAll();
+        if (showMsg) showToast('Данные обновлены');
+      } catch (err) {
+        document.getElementById('cards').innerHTML =
+          `<div class="empty">Не удалось загрузить data.json (${err.message}).</div>`;
+      }
+    }
+
+    document.getElementById('reloadBtn').addEventListener('click', () => loadData(true));
+    document.getElementById('copyReportBtn').addEventListener('click', () => {
+      const wave = getActiveWave();
+      const items = wave ? (wave.items || []) : [];
+      const sentItems = items.filter(v => sentMap[v.id]);
+      if (!sentItems.length) {
+        showToast('Сначала отметь отправленные галочками');
+        return;
+      }
+      const lines = [
+        `Отправил отклики (${wave.label}):`,
+        ...sentItems.map(v => `- ${v.company} (${v.applyUrl || v.url})`)
+      ];
+      copyText(lines.join('\n'), `Отчёт (${sentItems.length} откл.) скопирован — кидай в чат`);
+    });
+
+    loadData(false);
+  </script>
+</body>
+</html>
