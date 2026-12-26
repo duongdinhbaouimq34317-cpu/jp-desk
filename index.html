@@ -48,7 +48,7 @@
 
     /* ================= LEFT SIDEBAR ================= */
     .sidebar {
-      width: 345px;
+      width: 365px;
       flex-shrink: 0;
       background: var(--sidebar);
       border-right: 1px solid var(--border);
@@ -58,7 +58,7 @@
     }
 
     .sb-top {
-      padding: 12px 14px 10px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
@@ -72,7 +72,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
       letter-spacing: 0.03em;
       color: #fff;
     }
@@ -211,8 +211,8 @@
       cursor: pointer;
       border: 1px solid transparent;
       border-left: 3px solid transparent;
-      background: rgba(255,255,255,0.015);
-      margin-bottom: 5px;
+      background: rgba(255,255,255,0.018);
+      margin-bottom: 6px;
       transition: background 0.12s, border-color 0.12s;
     }
     .row-item:hover { background: var(--hover); border-color: var(--border-soft); }
@@ -222,73 +222,106 @@
       border-left-color: var(--accent);
     }
 
-    .row-item.st-action { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.07); }
-    .row-item.st-interview { border-left-color: var(--purple); background: rgba(168, 85, 247, 0.07); }
-    .row-item.st-hr_interest { border-left-color: var(--green); background: rgba(34, 197, 94, 0.07); }
+    .row-item.st-action { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.08); }
+    .row-item.st-interview { border-left-color: var(--purple); background: rgba(168, 85, 247, 0.08); }
+    .row-item.st-hr_interest { border-left-color: var(--green); background: rgba(34, 197, 94, 0.08); }
     .row-item.st-screening { border-left-color: var(--blue); background: rgba(56, 189, 248, 0.06); }
+    .row-item.st-test { border-left-color: var(--pink); background: rgba(236, 72, 153, 0.07); }
     .row-item.st-rejected, .row-item.st-mismatch { border-left-color: rgba(239, 68, 68, 0.55); opacity: 0.6; }
-    .row-item.st-sent { border-left-color: rgba(34, 197, 94, 0.5); opacity: 0.72; }
+    .row-item.st-sent { border-left-color: rgba(34, 197, 94, 0.5); opacity: 0.75; }
     .row-item.selected { opacity: 1; }
 
     .row-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 3px;
     }
 
-    .row-company-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      background: #64748b;
-    }
-    .dot-new { background: #64748b; }
-    .dot-sent { background: var(--green); }
-    .dot-action { background: var(--amber); box-shadow: 0 0 7px rgba(245,158,11,0.85); }
-    .dot-screening { background: var(--blue); }
-    .dot-hr_interest { background: var(--green); box-shadow: 0 0 7px rgba(34,197,94,0.75); }
-    .dot-interview { background: var(--purple); box-shadow: 0 0 7px rgba(168,85,247,0.8); }
-    .dot-test { background: var(--pink); }
-    .dot-rejected, .dot-mismatch { background: var(--red); }
-
     .row-company {
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
 
-    .row-right {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    /* Readable status pill right inside each list row */
+    .st-chip {
       flex-shrink: 0;
-      font-size: 12px;
-      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      line-height: 1.3;
+      background: #1e2636;
+      color: #cbd5e1;
+      border: 1px solid #2b364d;
     }
-    .row-budget { color: #fcd34d; font-weight: 600; }
-    .row-dirty { color: var(--amber); font-size: 11px; line-height: 1; }
+    .st-chip.st-new { background: #1e2636; color: #cbd5e1; border-color: #2f3b52; }
+    .st-chip.st-sent { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .st-chip.st-action { background: rgba(245, 158, 11, 0.24); color: #fde68a; border-color: rgba(245, 158, 11, 0.6); }
+    .st-chip.st-screening { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border-color: rgba(56, 189, 248, 0.45); }
+    .st-chip.st-hr_interest { background: rgba(34, 197, 94, 0.24); color: #bbf7d0; border-color: rgba(34, 197, 94, 0.55); }
+    .st-chip.st-interview { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border-color: rgba(168, 85, 247, 0.55); }
+    .st-chip.st-test { background: rgba(236, 72, 153, 0.22); color: #fbcfe8; border-color: rgba(236, 72, 153, 0.5); }
+    .st-chip.st-rejected, .st-chip.st-mismatch { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
 
     .row-title {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-2);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding-left: 15px;
+      margin-bottom: 5px;
     }
+
+    /* Decision-making meta strip in left list */
+    .row-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .row-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .src-tag {
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .src-hh { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+    .src-tg { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+    .row-budget {
+      color: #fcd34d;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-flags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .row-dirty { color: var(--amber); font-size: 10px; line-height: 1; }
 
     /* Sticky bottom sync bar in sidebar */
     .sb-bottom {
@@ -304,9 +337,9 @@
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -390,8 +423,8 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      padding: 14px 18px 10px;
-      gap: 12px;
+      padding: 12px 16px 10px;
+      gap: 11px;
       background: var(--bg);
       overflow: hidden;
     }
@@ -403,15 +436,16 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
       border-radius: 12px;
-      padding: 13px 16px;
+      padding: 11px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .head-zone.st-action { border-top-color: var(--amber); }
     .head-zone.st-interview { border-top-color: var(--purple); }
     .head-zone.st-hr_interest, .head-zone.st-sent { border-top-color: var(--green); }
     .head-zone.st-screening { border-top-color: var(--blue); }
+    .head-zone.st-test { border-top-color: var(--pink); }
     .head-zone.st-rejected, .head-zone.st-mismatch { border-top-color: var(--red); }
 
     .head-row-1 {
@@ -423,9 +457,9 @@
 
     .head-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 16.5px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
       color: #fff;
     }
 
@@ -435,18 +469,18 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 7px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-2);
     }
 
     .meta-company { color: #fff; font-weight: 600; }
     .meta-sep { color: var(--muted); }
-    .meta-check { color: #9db2ce; font-size: 13.5px; }
+    .meta-check { color: #9db2ce; font-size: 13px; }
 
     .pill {
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 1px 8px;
       border-radius: 999px;
       background: #222c40;
       color: var(--text-2);
@@ -455,12 +489,12 @@
     .pill-tg { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
     .pill-budget { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
 
-    /* Color-coded Status Select (replaces duplicate status badge) */
+    /* Color-coded Status Select */
     .status-select {
       flex-shrink: 0;
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 14px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       outline: none;
@@ -472,6 +506,7 @@
     .status-select.st-interview { background: rgba(168,85,247,0.2); border-color: rgba(168,85,247,0.6); color: #e9d5ff; }
     .status-select.st-hr_interest { background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.55); color: #bbf7d0; }
     .status-select.st-screening { background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.55); color: #bae6fd; }
+    .status-select.st-test { background: rgba(236,72,153,0.18); border-color: rgba(236,72,153,0.55); color: #fbcfe8; }
     .status-select.st-sent { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.45); color: #86efac; }
     .status-select.st-rejected, .status-select.st-mismatch { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
     .status-select option { background: #141a26; color: #f1f5f9; }
@@ -483,7 +518,7 @@
       gap: 8px;
     }
 
-    /* Split Body (Fills 100% of remaining viewport height!) */
+    /* Split Body (Fills 100% of remaining viewport height) */
     .split-body {
       flex: 1;
       min-height: 0;
@@ -500,7 +535,7 @@
       flex-direction: column;
       min-height: 0;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border: 1px solid var(--border);
     }
 
@@ -522,7 +557,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -538,7 +573,7 @@
       border-radius: 9px;
       padding: 10px 13px;
       color: #fef08a;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.45;
       font-weight: 500;
     }
@@ -602,7 +637,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       padding: 0 2px;
     }
@@ -615,7 +650,7 @@
       background: var(--panel);
       color: var(--text-2);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .empty-state {
@@ -706,15 +741,15 @@
     const OVERRIDES_KEY = 'jp_desk_overrides_v2';
 
     const STATUS_META = {
-      new:         { label: 'В очереди',          short: 'В очереди' },
-      sent:        { label: '✅ Отправлено',       short: 'Отправлено' },
-      action:      { label: '🔥 Нужен ответ',      short: 'Нужен ответ' },
-      screening:   { label: '💬 Скрининг',         short: 'Скрининг' },
-      hr_interest: { label: '🟢 Интерес HR',       short: 'Интерес HR' },
-      test:        { label: '📝 Тестовое',         short: 'Тестовое' },
-      interview:   { label: '🎯 Собеседование',    short: 'Собеседование' },
-      rejected:    { label: '🔴 Отказ',            short: 'Отказ' },
-      mismatch:    { label: '⛔ Неформат',         short: 'Неформат' }
+      new:         { label: 'В очереди',          short: 'В очереди',      badge: 'В очереди' },
+      sent:        { label: '✅ Отправлено',       short: 'Отправлено',     badge: '✅ Отпр.' },
+      action:      { label: '🔥 Нужен ответ',      short: 'Нужен ответ',    badge: '🔥 Ответ' },
+      screening:   { label: '💬 Скрининг',         short: 'Скрининг',       badge: '💬 Скрининг' },
+      hr_interest: { label: '🟢 Интерес HR',       short: 'Интерес HR',     badge: '🟢 Интерес HR' },
+      test:        { label: '📝 Тестовое',         short: 'Тестовое',       badge: '📝 Тест' },
+      interview:   { label: '🎯 Собеседование',    short: 'Собеседование',  badge: '🎯 Собес' },
+      rejected:    { label: '🔴 Отказ',            short: 'Отказ',          badge: '🔴 Отказ' },
+      mismatch:    { label: '⛔ Неформат',         short: 'Неформат',       badge: '⛔ Неформат' }
     };
 
     const QUICK_NOTES = [
@@ -909,6 +944,7 @@
 
       items.forEach(it => {
         const st = getStatus(it);
+        const stMeta = STATUS_META[st] || STATUS_META.new;
         const note = getNote(it).trim();
         const dirty = isDirty(it);
 
@@ -916,24 +952,30 @@
         row.className = `row-item st-${st}` + (it.id === selectedId ? ' selected' : '');
         row.dataset.id = it.id;
 
+        const isTg = it.source === 'Telegram';
+        const srcHtml = `<span class="src-tag ${isTg ? 'src-tg' : 'src-hh'}">${isTg ? 'TG' : 'hh.ru'}</span>`;
         const hasBudget = it.budget && it.budget !== 'не указан';
-        const rightMeta = hasBudget
-          ? `<span class="row-budget">${it.budget}</span>`
-          : `<span>${it.source || ''}</span>`;
+        const budgetHtml = hasBudget ? `<span class="row-budget">${it.budget}</span>` : '';
+        const waveHtml = it.wave ? `<span>${it.wave}</span>` : '';
 
         row.innerHTML = `
           <div class="row-top">
-            <div class="row-company-wrap">
-              <span class="dot dot-${st}" title="${(STATUS_META[st] || STATUS_META.new).short}"></span>
-              <span class="row-company"></span>
-            </div>
-            <div class="row-right">
-              ${note ? '<span title="Есть примечание">📝</span>' : ''}
-              ${dirty ? '<span class="row-dirty" title="Не синхронизировано">●</span>' : ''}
-              ${rightMeta}
-            </div>
+            <span class="row-company"></span>
+            <span class="st-chip st-${st}">${stMeta.badge}</span>
           </div>
           <div class="row-title"></div>
+          <div class="row-meta">
+            <div class="row-meta-left">
+              ${srcHtml}
+              ${budgetHtml}
+              ${waveHtml}
+            </div>
+            <div class="row-flags">
+              ${it.action ? '<span title="Есть активное действие">⚡</span>' : ''}
+              ${note ? '<span title="Есть примечание">📝</span>' : ''}
+              ${dirty ? '<span class="row-dirty" title="Не синхронизировано">●</span>' : ''}
+            </div>
+          </div>
         `;
         row.querySelector('.row-company').textContent = it.company || 'Без названия';
         row.querySelector('.row-title').textContent = it.title || '';
