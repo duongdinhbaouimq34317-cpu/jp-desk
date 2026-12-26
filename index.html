@@ -743,7 +743,7 @@
     let currentTab = null;
     let selectedId = null;
     let searchQuery = '';
-    let showClosed = false; // По умолчанию закрытые скрыты; галочка включает их показ
+    let showClosed = false;
     let overrides = {};
 
     function loadOverrides() {
@@ -1225,7 +1225,7 @@
         const cur = items[idx];
         if (cur && cur.letter) {
           e.preventDefault();
-          copyText(cur.letter, `Письмо для «${v.company}» скопировано`);
+          copyText(cur.letter, `Письмо для «${cur.company}» скопировано`);
         }
       } else if (e.key === 'd' || e.key === 'в') {
         const cur = items[idx];
