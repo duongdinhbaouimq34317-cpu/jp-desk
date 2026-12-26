@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>JOB-PILOT · Онлайн-пульт откликов</title>
+  <title>JOB-PILOT · Онлайн-пульт откликов и диалогов</title>
   <style>
     :root {
       --bg: #0f1115;
       --card: #171a21;
       --card-sent: #121815;
+      --card-action: #1c1812;
+      --card-rejected: #161316;
       --border: #262b36;
       --border-sent: #1f4d36;
+      --border-action: #b45309;
+      --border-rejected: #4c1d24;
       --text: #e8ecf3;
       --muted: #9aa4b2;
       --accent: #4f8cff;
@@ -19,6 +23,7 @@
       --tg: #2aabee;
       --green: #22c55e;
       --amber: #f59e0b;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -39,7 +44,7 @@
       position: sticky;
       top: 10px;
       z-index: 20;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
     .header-top {
       display: flex;
@@ -56,7 +61,7 @@
     .funnel-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       padding: 9px 12px;
       background: #121620;
@@ -72,18 +77,9 @@
       color: #cbd5e1;
       font-weight: 600;
     }
-    .pill-hot { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .pill-hot { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
     .pill-green { background: rgba(34,197,94,0.14); color: #86efac; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .counter {
-      background: #1e2430;
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .counter span { color: var(--green); }
     button, .btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -105,8 +101,11 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-tg { background: rgba(42,171,238,0.15); border-color: rgba(42,171,238,0.45); color: #7dd3fc; }
     .btn-tg:hover { background: rgba(42,171,238,0.25); }
+    .btn-amber { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+    .btn-amber:hover { background: rgba(245,158,11,0.28); }
     .btn-green { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
     .btn-green:hover { background: rgba(34,197,94,0.26); }
+    .btn-dirty { background: rgba(245,158,11,0.22); border-color: rgba(245,158,11,0.65); color: #fde68a; }
     .wave-tabs, .filters {
       display: flex;
       flex-wrap: wrap;
@@ -119,11 +118,9 @@
       border-color: var(--accent);
       color: #fff;
     }
-    .wave-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-left: 4px;
-    }
+    .tab-btn-hot { border-color: rgba(245,158,11,0.5); color: #fde68a; }
+    .tab-btn-hot.active { background: #d97706; border-color: #d97706; color: #fff; }
+    .wave-note { font-size: 12.5px; color: var(--muted); margin-left: 4px; }
     .toggle-hide {
       margin-left: auto;
       display: inline-flex;
@@ -142,7 +139,10 @@
       padding: 18px 20px;
       transition: border-color 0.2s, opacity 0.2s, background 0.2s;
     }
-    .card.sent { background: var(--card-sent); border-color: var(--border-sent); opacity: 0.72; }
+    .card.st-sent { background: var(--card-sent); border-color: var(--border-sent); }
+    .card.st-action { background: var(--card-action); border-color: var(--border-action); }
+    .card.st-hr_interest, .card.st-interview { border-color: #16a34a; }
+    .card.st-rejected, .card.st-mismatch { background: var(--card-rejected); border-color: var(--border-rejected); opacity: 0.62; }
     .card-head {
       display: flex;
       flex-wrap: wrap;
@@ -162,10 +162,39 @@
     }
     .badge-hh { background: rgba(239,68,68,0.16); color: #fca5a5; }
     .badge-tg { background: rgba(42,171,238,0.18); color: #7dd3fc; }
-    .badge-fl { background: rgba(168,85,247,0.18); color: #d8b4fe; }
     .badge-budget { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .badge-st-new { background: #232836; color: #cbd5e1; }
+    .badge-st-sent { background: rgba(34,197,94,0.16); color: #86efac; }
+    .badge-st-action { background: rgba(245,158,11,0.25); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
+    .badge-st-screening { background: rgba(59,130,246,0.2); color: #93c5fd; }
+    .badge-st-hr_interest { background: rgba(34,197,94,0.24); color: #bbf7d0; border: 1px solid rgba(34,197,94,0.5); }
+    .badge-st-interview { background: rgba(168,85,247,0.24); color: #e9d5ff; border: 1px solid rgba(168,85,247,0.5); }
+    .badge-st-test { background: rgba(236,72,153,0.2); color: #fbcfe8; }
+    .badge-st-rejected, .badge-st-mismatch { background: rgba(239,68,68,0.2); color: #fca5a5; }
     .card-title { margin: 0; font-size: 17px; font-weight: 700; }
     .card-company { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .status-select {
+      background: #1e232e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .status-select:focus { border-color: var(--accent); }
+    .action-bar {
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.4);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: #fde68a;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
     .check-bar {
       background: #121620;
       border: 1px solid #232a38;
@@ -175,28 +204,9 @@
       color: #b7c4d6;
       margin-bottom: 10px;
     }
-    .sent-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1e232e;
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      user-select: none;
-    }
-    .card.sent .sent-label {
-      background: rgba(34,197,94,0.15);
-      border-color: rgba(34,197,94,0.45);
-      color: #86efac;
-    }
-    .sent-label input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
-    textarea {
+    textarea.letter-box {
       width: 100%;
-      min-height: 150px;
+      min-height: 145px;
       background: #0d1016;
       color: var(--text);
       border: 1px solid var(--border);
@@ -208,14 +218,44 @@
       resize: vertical;
       outline: none;
     }
-    textarea:focus { border-color: var(--accent); }
+    textarea.letter-box:focus { border-color: var(--accent); }
+    .note-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .note-label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dirty-tag {
+      font-size: 11px;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+    input.note-input {
+      width: 100%;
+      background: #11151d;
+      color: var(--text);
+      border: 1px solid #2a3140;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    input.note-input:focus { border-color: var(--amber); }
     .card-foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .foot-left { display: flex; flex-wrap: wrap; gap: 8px; }
     .empty {
@@ -254,8 +294,8 @@
           <div class="sub" id="subLine">Загрузка данных...</div>
         </div>
         <div class="actions">
-          <div class="counter">В волне: <span id="sentCount">0</span> / <span id="totalCount">0</span></div>
-          <button class="btn-green" id="copyReportBtn">📋 Отчёт об отправленных</button>
+          <button class="btn-green" id="copySyncBtn">📋 Синк в чат</button>
+          <button id="clearLocalBtn" title="Очистить локальные правки после синхронизации в чат">🧹 Сброс правок</button>
           <button id="reloadBtn" title="Подтянуть свежий data.json">🔄 Обновить</button>
         </div>
       </div>
@@ -264,28 +304,96 @@
       <div class="filters" id="filters"></div>
     </header>
     <main class="grid" id="cards">
-      <div class="empty">Загружаю свежие вакансии...</div>
+      <div class="empty">Загружаю свежие данные...</div>
     </main>
   </div>
   <div class="toast" id="toast">Скопировано</div>
 
   <script>
-    const STORAGE_KEY = 'jp_desk_sent_v1';
-    let STATE = null;
-    let currentWaveId = null;
-    let currentFilter = 'all';
-    let hideSent = false;
-    let sentMap = {};
+    const LEGACY_SENT_KEY = 'jp_desk_sent_v1';
+    const OVERRIDES_KEY = 'jp_desk_overrides_v2';
 
-    try { sentMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
-    function saveSent() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sentMap)); } catch (e) {} }
+    const STATUS_META = {
+      new:         { label: 'В очереди',          short: 'В очереди' },
+      sent:        { label: '✅ Отправлено',       short: 'Отправлено' },
+      action:      { label: '🔥 Нужен ответ',      short: 'Нужен ответ' },
+      screening:   { label: '💬 Скрининг',         short: 'Скрининг' },
+      hr_interest: { label: '🟢 Интерес HR',       short: 'Интерес HR' },
+      test:        { label: '📝 Тестовое',         short: 'Тестовое' },
+      interview:   { label: '🎯 Собеседование',    short: 'Собеседование' },
+      rejected:    { label: '🔴 Отказ',            short: 'Отказ' },
+      mismatch:    { label: '⛔ Неформат',         short: 'Неформат' }
+    };
+
+    let STATE = null;
+    let currentTab = null;
+    let currentFilter = 'all';
+    let hideClosed = false;
+    let overrides = {}; // { [id]: { status?, note? } }
+
+    function loadOverrides() {
+      try { overrides = JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{}'); } catch (e) { overrides = {}; }
+      // Migrate legacy sent checkboxes once
+      try {
+        const legacy = JSON.parse(localStorage.getItem(LEGACY_SENT_KEY) || '{}');
+        Object.keys(legacy).forEach(id => {
+          if (legacy[id] && !overrides[id]) {
+            overrides[id] = { status: 'sent' };
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveOverrides() {
+      try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides)); } catch (e) {}
+    }
+
+    function getEffectiveStatus(item) {
+      const ov = overrides[item.id];
+      if (ov && ov.status) return ov.status;
+      return item.status || 'new';
+    }
+
+    function getEffectiveNote(item) {
+      const ov = overrides[item.id];
+      if (ov && typeof ov.note === 'string') return ov.note;
+      return item.note || '';
+    }
+
+    function isItemDirty(item) {
+      const ov = overrides[item.id];
+      if (!ov) return false;
+      const baseStatus = item.status || 'new';
+      const baseNote = item.note || '';
+      const statusChanged = ov.status && ov.status !== baseStatus;
+      const noteChanged = typeof ov.note === 'string' && ov.note.trim() !== baseNote.trim();
+      return Boolean(statusChanged || noteChanged);
+    }
+
+    function collectAllUniqueItems() {
+      const map = new Map();
+      if (!STATE) return map;
+      (STATE.dialogs || []).forEach(d => map.set(d.id, d));
+      (STATE.waves || []).forEach(w => {
+        (w.items || []).forEach(it => {
+          if (!map.has(it.id)) map.set(it.id, it);
+        });
+      });
+      return map;
+    }
+
+    function countDirtyItems() {
+      let n = 0;
+      collectAllUniqueItems().forEach(item => { if (isItemDirty(item)) n++; });
+      return n;
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove('show'), 1800);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function copyText(text, label) {
@@ -307,62 +415,108 @@
       document.body.removeChild(ta);
     }
 
-    function getActiveWave() {
-      if (!STATE || !STATE.waves || !STATE.waves.length) return null;
-      return STATE.waves.find(w => w.id === currentWaveId) || STATE.waves[0];
+    function updateSyncButton() {
+      const dirty = countDirtyItems();
+      const btn = document.getElementById('copySyncBtn');
+      if (dirty > 0) {
+        btn.textContent = `📋 Синк в чат (${dirty} изм.)`;
+        btn.className = 'btn-dirty';
+      } else {
+        btn.textContent = '📋 Синк в чат';
+        btn.className = 'btn-green';
+      }
     }
 
     function renderHeader() {
       const vitrina = STATE.vitrinaUrl || 'https://duongdinhbaouimq34317-cpu.github.io/content-vitrina/';
       document.getElementById('subLine').innerHTML =
-        `Обновлено: <strong>${STATE.updatedAt || '—'}</strong> · ` +
+        `База от: <strong>${STATE.updatedAt || '—'}</strong> · ` +
         `Витрина: <a href="${vitrina}" target="_blank">content-vitrina</a> · ` +
         `<a href="${vitrina}#articles" target="_blank">#articles</a> · ` +
         `Контакт: <strong>${STATE.telegramHandle || '@Eugene_Urman'}</strong>`;
 
       const f = STATE.funnel || {};
-      const hotHtml = (f.hotDialogs || []).map(d =>
-        `<span class="pill pill-hot">🔥 ${d.company}: ${d.status}</span>`
+      const needCount = (STATE.dialogs || []).filter(d => getEffectiveStatus(d) === 'action').length;
+      const hotHtml = (f.hotDialogs || []).slice(0, 4).map(d =>
+        `<span class="pill pill-hot">${d.company}: ${d.status}</span>`
       ).join('');
       document.getElementById('funnelBar').innerHTML =
-        `<span class="pill">Отправлено всего: ${f.sentTotal ?? 0}</span>` +
+        `<span class="pill">Отправлено: ${f.sentTotal ?? 0}</span>` +
         `<span class="pill pill-green">В игре: ${f.inPlay ?? 0}</span>` +
+        (needCount ? `<span class="pill pill-hot">🔥 Требуют ответа: ${needCount}</span>` : '') +
         hotHtml;
 
-      const wave = getActiveWave();
       const tabsRoot = document.getElementById('waveTabs');
       tabsRoot.innerHTML = '';
+
+      // Tab 1: Active dialogs & actions
+      const dialogsCount = (STATE.dialogs || []).length;
+      const dBtn = document.createElement('button');
+      dBtn.className = 'tab-btn tab-btn-hot' + (currentTab === 'dialogs' ? ' active' : '');
+      dBtn.textContent = `🔥 Действия и диалоги (${dialogsCount})`;
+      dBtn.addEventListener('click', () => {
+        currentTab = 'dialogs';
+        currentFilter = 'all';
+        renderAll();
+      });
+      tabsRoot.appendChild(dBtn);
+
+      // Wave tabs
       (STATE.waves || []).forEach(w => {
+        const pending = (w.items || []).filter(i => getEffectiveStatus(i) === 'new').length;
         const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (wave && w.id === wave.id ? ' active' : '');
-        btn.textContent = `${w.label} (${(w.items || []).length})`;
+        btn.className = 'tab-btn' + (currentTab === w.id ? ' active' : '');
+        btn.textContent = `${w.label} (${pending} ост. / ${(w.items || []).length})`;
         btn.addEventListener('click', () => {
-          currentWaveId = w.id;
+          currentTab = w.id;
           currentFilter = 'all';
           renderAll();
         });
         tabsRoot.appendChild(btn);
       });
-      if (wave && wave.note) {
+
+      const activeWave = (STATE.waves || []).find(w => w.id === currentTab);
+      if (activeWave && activeWave.note) {
         const note = document.createElement('span');
         note.className = 'wave-note';
-        note.textContent = wave.note;
+        note.textContent = activeWave.note;
         tabsRoot.appendChild(note);
       }
+
+      updateSyncButton();
+    }
+
+    function getCurrentItems() {
+      if (!STATE) return [];
+      if (currentTab === 'dialogs') return STATE.dialogs || [];
+      const w = (STATE.waves || []).find(x => x.id === currentTab);
+      return w ? (w.items || []) : [];
     }
 
     function renderFilters(items) {
       const root = document.getElementById('filters');
       root.innerHTML = '';
-      const defs = [
-        { key: 'all', label: 'Все', count: items.length },
-        { key: 'src:Telegram', label: 'Telegram', count: items.filter(i => i.source === 'Telegram').length },
-        { key: 'src:hh.ru', label: 'hh.ru', count: items.filter(i => i.source === 'hh.ru').length },
-        { key: 'src:Хабр Фриланс', label: 'Фриланс', count: items.filter(i => i.source === 'Хабр Фриланс').length },
-        { key: 'cat:factory', label: 'Контент-завод / UGC', count: items.filter(i => i.category === 'factory').length },
-        { key: 'cat:smm', label: 'SMM / Соцсети', count: items.filter(i => i.category === 'smm').length },
-        { key: 'cat:editorial', label: 'Редактура / Копирайтинг', count: items.filter(i => i.category === 'editorial').length }
-      ];
+
+      const defs = currentTab === 'dialogs'
+        ? [
+            { key: 'all', label: 'Все диалоги', count: items.length },
+            { key: 'st:action', label: '🔥 Нужен ответ', count: items.filter(i => getEffectiveStatus(i) === 'action').length },
+            { key: 'st:hr_interest', label: '🟢 Интерес HR', count: items.filter(i => getEffectiveStatus(i) === 'hr_interest').length },
+            { key: 'st:interview', label: '🎯 Собеседование', count: items.filter(i => getEffectiveStatus(i) === 'interview').length },
+            { key: 'st:screening', label: '💬 Скрининг', count: items.filter(i => getEffectiveStatus(i) === 'screening').length }
+          ]
+        : [
+            { key: 'all', label: 'Все', count: items.length },
+            { key: 'st:new', label: 'В очереди', count: items.filter(i => getEffectiveStatus(i) === 'new').length },
+            { key: 'st:sent', label: 'Отправлено', count: items.filter(i => getEffectiveStatus(i) === 'sent').length },
+            { key: 'st:hot', label: '🔥 Диалоги', count: items.filter(i => ['action','screening','hr_interest','test','interview'].includes(getEffectiveStatus(i))).length },
+            { key: 'src:Telegram', label: 'Telegram', count: items.filter(i => i.source === 'Telegram').length },
+            { key: 'src:hh.ru', label: 'hh.ru', count: items.filter(i => i.source === 'hh.ru').length },
+            { key: 'cat:factory', label: 'Контент-завод', count: items.filter(i => i.category === 'factory').length },
+            { key: 'cat:smm', label: 'SMM', count: items.filter(i => i.category === 'smm').length },
+            { key: 'cat:editorial', label: 'Редактура', count: items.filter(i => i.category === 'editorial').length }
+          ];
+
       defs.forEach(d => {
         if (d.key !== 'all' && d.count === 0) return;
         const btn = document.createElement('button');
@@ -377,91 +531,128 @@
 
       const label = document.createElement('label');
       label.className = 'toggle-hide';
-      label.innerHTML = `<input type="checkbox" ${hideSent ? 'checked' : ''} /> Скрыть отправленные`;
+      label.innerHTML = `<input type="checkbox" ${hideClosed ? 'checked' : ''} /> Скрыть отправленные и отказы`;
       label.querySelector('input').addEventListener('change', e => {
-        hideSent = e.target.checked;
+        hideClosed = e.target.checked;
         renderCards();
       });
       root.appendChild(label);
     }
 
     function matchesFilter(v) {
+      const st = getEffectiveStatus(v);
       if (currentFilter === 'all') return true;
+      if (currentFilter === 'st:hot') return ['action','screening','hr_interest','test','interview'].includes(st);
+      if (currentFilter.startsWith('st:')) return st === currentFilter.slice(3);
       if (currentFilter.startsWith('src:')) return v.source === currentFilter.slice(4);
       if (currentFilter.startsWith('cat:')) return v.category === currentFilter.slice(4);
       return true;
     }
 
     function renderCards() {
-      const wave = getActiveWave();
-      const items = wave ? (wave.items || []) : [];
-      document.getElementById('sentCount').textContent = items.filter(v => sentMap[v.id]).length;
-      document.getElementById('totalCount').textContent = items.length;
-
+      const items = getCurrentItems();
       const root = document.getElementById('cards');
       root.innerHTML = '';
-      const visible = items.filter(v => matchesFilter(v) && !(hideSent && sentMap[v.id]));
+
+      const visible = items.filter(v => {
+        const st = getEffectiveStatus(v);
+        if (!matchesFilter(v)) return false;
+        if (hideClosed && currentTab !== 'dialogs' && (st === 'sent' || st === 'rejected' || st === 'mismatch')) return false;
+        return true;
+      });
 
       if (!visible.length) {
-        root.innerHTML = '<div class="empty">По текущему фильтру вакансий нет (или все уже отмечены как отправленные).</div>';
+        root.innerHTML = '<div class="empty">По текущему фильтру карточек нет.</div>';
         return;
       }
 
       visible.forEach((v, idx) => {
-        const isSent = !!sentMap[v.id];
+        const st = getEffectiveStatus(v);
+        const noteVal = getEffectiveNote(v);
+        const dirty = isItemDirty(v);
+        const stMeta = STATUS_META[st] || STATUS_META.new;
+
         const card = document.createElement('section');
-        card.className = 'card' + (isSent ? ' sent' : '');
+        card.className = `card st-${st}`;
 
-        let srcClass = 'badge-hh';
-        if (v.source === 'Telegram') srcClass = 'badge-tg';
-        else if (v.source === 'Хабр Фриланс') srcClass = 'badge-fl';
-
+        const srcClass = v.source === 'Telegram' ? 'badge-tg' : 'badge-hh';
         const budgetBadge = v.budget && v.budget !== 'не указан'
           ? `<span class="badge badge-budget">${v.budget}</span>` : '';
-        const primaryBtnClass = v.source === 'Telegram' ? 'btn btn-tg' : 'btn btn-primary';
+        const waveBadge = v.wave ? `<span class="badge">${v.wave}</span>` : '';
+        const catBadge = v.categoryLabel ? `<span class="badge">${v.categoryLabel}</span>` : '';
+
+        const primaryBtnClass = st === 'action'
+          ? 'btn btn-amber'
+          : (v.source === 'Telegram' ? 'btn btn-tg' : 'btn btn-primary');
+
         const postBtn = v.postUrl && v.postUrl !== v.applyUrl
-          ? `<a class="btn" href="${v.postUrl}" target="_blank">Пост-источник</a>` : '';
+          ? `<a class="btn" href="${v.postUrl}" target="_blank">Вакансия / пост</a>` : '';
+
+        const optionsHtml = Object.entries(STATUS_META).map(([k, m]) =>
+          `<option value="${k}" ${k === st ? 'selected' : ''}>${m.label}</option>`
+        ).join('');
+
+        const letterHtml = v.letter
+          ? `<textarea class="letter-box"></textarea>` : '';
 
         card.innerHTML = `
           <div class="card-head">
             <div>
               <div class="badges">
+                <span class="badge badge-st-${st}">${stMeta.label}</span>
                 <span class="badge ${srcClass}">${v.source || 'hh.ru'}</span>
-                <span class="badge">${v.categoryLabel || ''}</span>
+                ${waveBadge}
+                ${catBadge}
                 ${budgetBadge}
               </div>
               <h2 class="card-title">${idx + 1}. ${v.title}</h2>
               <div class="card-company">${v.company}</div>
             </div>
-            <label class="sent-label">
-              <input type="checkbox" ${isSent ? 'checked' : ''} />
-              Отправлено
-            </label>
+            <select class="status-select" title="Статус отклика">${optionsHtml}</select>
           </div>
+          ${v.action ? `<div class="action-bar">⚡ ${v.action}</div>` : ''}
           ${v.check ? `<div class="check-bar">✓ ${v.check}</div>` : ''}
-          <textarea></textarea>
+          ${letterHtml}
+          <div class="note-wrap">
+            <div class="note-label">
+              <span>📝 Моё примечание (сохранится в CRM при синке)</span>
+              <span class="dirty-tag">${dirty ? '● есть несинхронизированные правки' : ''}</span>
+            </div>
+            <input class="note-input" type="text" placeholder="Например: прошёл скрининг, ждут ответ до понедельника, тест на 30 мин..." />
+          </div>
           <div class="card-foot">
             <div class="foot-left">
-              <a class="${primaryBtnClass}" href="${v.applyUrl || v.url}" target="_blank">${v.applyLabel || '↗️ Откликнуться'}</a>
+              <a class="${primaryBtnClass}" href="${v.applyUrl || v.url}" target="_blank">${v.applyLabel || '↗️ Открыть'}</a>
               ${postBtn}
-              <button class="copy-btn">📋 Копировать текст</button>
+              ${v.letter ? '<button class="copy-btn">📋 Копировать письмо</button>' : ''}
             </div>
             <span style="font-size:12px;color:var(--muted);">ID: ${v.id}</span>
           </div>
         `;
 
-        const ta = card.querySelector('textarea');
-        ta.value = v.letter || '';
-        ta.addEventListener('input', () => { v.letter = ta.value; });
+        if (v.letter) {
+          const ta = card.querySelector('textarea.letter-box');
+          ta.value = v.letter;
+          ta.addEventListener('input', () => { v.letter = ta.value; });
+          card.querySelector('.copy-btn').addEventListener('click', () => {
+            copyText(ta.value, `Письмо для «${v.company}» скопировано`);
+          });
+        }
 
-        card.querySelector('input[type="checkbox"]').addEventListener('change', e => {
-          sentMap[v.id] = e.target.checked;
-          saveSent();
-          renderCards();
+        const select = card.querySelector('.status-select');
+        select.addEventListener('change', e => {
+          overrides[v.id] = { ...(overrides[v.id] || {}), status: e.target.value };
+          saveOverrides();
+          renderAll();
         });
 
-        card.querySelector('.copy-btn').addEventListener('click', () => {
-          copyText(ta.value, `Текст для «${v.company}» скопирован`);
+        const noteInput = card.querySelector('.note-input');
+        noteInput.value = noteVal;
+        noteInput.addEventListener('input', e => {
+          overrides[v.id] = { ...(overrides[v.id] || {}), note: e.target.value };
+          saveOverrides();
+          card.querySelector('.dirty-tag').textContent = isItemDirty(v) ? '● есть несинхронизированные правки' : '';
+          updateSyncButton();
         });
 
         root.appendChild(card);
@@ -470,8 +661,7 @@
 
     function renderAll() {
       renderHeader();
-      const wave = getActiveWave();
-      renderFilters(wave ? (wave.items || []) : []);
+      renderFilters(getCurrentItems());
       renderCards();
     }
 
@@ -480,9 +670,9 @@
         const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         STATE = await res.json();
-        if (!currentWaveId) currentWaveId = STATE.activeWave || (STATE.waves[0] && STATE.waves[0].id);
+        if (!currentTab) currentTab = STATE.activeWave || 'dialogs';
         renderAll();
-        if (showMsg) showToast('Данные обновлены');
+        if (showMsg) showToast('Данные обновлены из базы');
       } catch (err) {
         document.getElementById('cards').innerHTML =
           `<div class="empty">Не удалось загрузить data.json (${err.message}).</div>`;
@@ -490,21 +680,41 @@
     }
 
     document.getElementById('reloadBtn').addEventListener('click', () => loadData(true));
-    document.getElementById('copyReportBtn').addEventListener('click', () => {
-      const wave = getActiveWave();
-      const items = wave ? (wave.items || []) : [];
-      const sentItems = items.filter(v => sentMap[v.id]);
-      if (!sentItems.length) {
-        showToast('Сначала отметь отправленные галочками');
+
+    document.getElementById('copySyncBtn').addEventListener('click', () => {
+      const all = collectAllUniqueItems();
+      const changed = [];
+      all.forEach(item => {
+        if (isItemDirty(item)) {
+          const st = getEffectiveStatus(item);
+          const stName = (STATUS_META[st] || STATUS_META.new).short;
+          const note = getEffectiveNote(item).trim();
+          const notePart = note ? ` | Примечание: ${note}` : '';
+          changed.push(`- [${stName}] ${item.company} (ID: ${item.id})${notePart}`);
+        }
+      });
+
+      if (!changed.length) {
+        showToast('Нет новых изменений — поменяй статус или допиши примечание');
         return;
       }
-      const lines = [
-        `Отправил отклики (${wave.label}):`,
-        ...sentItems.map(v => `- ${v.company} (${v.applyUrl || v.url})`)
-      ];
-      copyText(lines.join('\n'), `Отчёт (${sentItems.length} откл.) скопирован — кидай в чат`);
+
+      const payload = ['СИНК ИЗ ПУЛЬТА (jp-desk):', ...changed].join('\n');
+      copyText(payload, `Синк-пакет (${changed.length} изм.) скопирован — вставь в чат`);
     });
 
+    document.getElementById('clearLocalBtn').addEventListener('click', () => {
+      if (!confirm('Очистить локальные правки в браузере? Делай это после того, как скинул синк в чат и база обновилась.')) return;
+      overrides = {};
+      try {
+        localStorage.removeItem(OVERRIDES_KEY);
+        localStorage.removeItem(LEGACY_SENT_KEY);
+      } catch (e) {}
+      renderAll();
+      showToast('Локальные правки очищены');
+    });
+
+    loadOverrides();
     loadData(false);
   </script>
 </body>
