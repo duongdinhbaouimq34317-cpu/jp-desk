@@ -1,11 +1,13 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "vitrinaUrl": "https://duongdinhbaouimq34317-cpu.github.io/content-vitrina/",
   "telegramHandle": "@Eugene_Urman",
   "funnel": {
-    "sentTotal": 28,
-    "inPlay": 19,
+    "sentTotal": 38,
+    "inPlay": 23,
     "hotDialogs": [
+      { "company": "Академия Натуропатии", "status": "Интерес HR (Ирина)" },
+      { "company": "Цифровые привычки", "status": "Скрининг в чате hh" },
       { "company": "OWMY", "status": "Собеседование (ответ отправлен)" },
       { "company": "Октагон", "status": "Скрининг (ответ отправлен)" }
     ]
