@@ -5,41 +5,15 @@
   "funnel": {
     "sentTotal": 38,
     "inPlay": 23,
-    "needAction": 2,
+    "needAction": 0,
     "hotDialogs": [
-      { "company": "Цифровые привычки", "status": "🔥 Скрининг · нужен ответ" },
-      { "company": "Чат hh (СЗ/ИП)", "status": "🔥 Скрининг · нужен ответ" },
-      { "company": "Академия Натуропатии", "status": "🟢 Интерес HR (Ирина)" },
+      { "company": "Академия Натуропатии", "status": "🎯 Собеседование (HR Ирина)" },
       { "company": "OWMY", "status": "🎯 Собеседование (ждём слот)" },
+      { "company": "Цифровые привычки", "status": "💬 Скрининг пройден" },
       { "company": "Октагон", "status": "💬 Скрининг (ответ отправлен)" }
     ]
   },
   "dialogs": [
-    {
-      "id": "139905283",
-      "company": "Цифровые привычки",
-      "title": "Копирайтер / Content Writer (IT, B2B)",
-      "wave": "Волна 5",
-      "source": "hh.ru",
-      "status": "action",
-      "action": "Пройти ИИ-скрининг в чате hh.ru (3–7 мин). Первый вопрос: «Сколько лет вы уже работаете копирайтером или контент-менеджером?»",
-      "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891445020",
-      "applyLabel": "💬 Открыть чат на hh.ru",
-      "postUrl": "https://hh.ru/vacancy/139905283",
-      "note": ""
-    },
-    {
-      "id": "hh_chat_5891444096",
-      "company": "Работодатель на hh.ru (чат)",
-      "title": "Скрининг-опросник в чате hh.ru",
-      "wave": "Волна 5",
-      "source": "hh.ru",
-      "status": "action",
-      "action": "Ответить в чате hh.ru на вопрос: «Готовы оформиться самозанятым или работать через ИП?»",
-      "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891444096",
-      "applyLabel": "💬 Открыть чат на hh.ru",
-      "note": ""
-    },
     {
       "id": "140275709",
       "company": "Академия Натуропатии семьи Кондаковых",
@@ -47,11 +21,12 @@
       "budget": "85 000 ₽",
       "wave": "Волна 5",
       "source": "hh.ru",
-      "status": "hr_interest",
-      "action": "HR Ирина: «У вас интересное резюме. Мы свяжемся с вами для дальнейших действий». Ждём следующий контакт.",
-      "applyUrl": "https://hh.ru/vacancy/140275709",
-      "applyLabel": "↗️ Открыть вакансию на hh.ru",
-      "note": ""
+      "status": "interview",
+      "action": "Статус «Собеседование» от HR Ирины («У вас интересное резюме. Мы свяжемся с вами для дальнейших действий»). Ждём следующий контакт.",
+      "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891444096",
+      "applyLabel": "💬 Открыть чат на hh.ru",
+      "postUrl": "https://hh.ru/vacancy/140275709",
+      "note": "Скрининг пройден (СЗ/ИП: да, РФ: да, ниша здоровья: да). HR Ирина перевела в Собеседование, ждём контакт."
     },
     {
       "id": "141089826",
@@ -63,7 +38,20 @@
       "action": "Ответ HR Вике с портфолио и подходом отправлен — ждём фидбек / слот на созвон.",
       "applyUrl": "https://hh.ru/vacancy/141089826",
       "applyLabel": "↗️ Открыть вакансию на hh.ru",
-      "note": ""
+      "note": "Ответ HR Вике отправлен, ждём слот на созвон."
+    },
+    {
+      "id": "139905283",
+      "company": "Цифровые привычки",
+      "title": "Копирайтер / Content Writer (IT, B2B)",
+      "wave": "Волна 5",
+      "source": "hh.ru",
+      "status": "screening",
+      "action": "ИИ-скрининг hh пройден, ответы переданы работодателю — ждём фидбек HR.",
+      "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891445020",
+      "applyLabel": "💬 Открыть чат на hh.ru",
+      "postUrl": "https://hh.ru/vacancy/139905283",
+      "note": "ИИ-скрининг пройден: стаж 5 лет, англ. чтение средний, опыт IT/B2B: да, LinkedIn: нет, но быстро освою. Ответы у работодателя."
     },
     {
       "id": "140483300",
@@ -76,7 +64,7 @@
       "action": "Ответ по генерации фото одежды отправлен в чат hh.ru — ждём фидбек.",
       "applyUrl": "https://hh.ru/vacancy/140483300",
       "applyLabel": "↗️ Открыть вакансию на hh.ru",
-      "note": ""
+      "note": "Ответ по генерации фото одежды отправлен в чат hh.ru."
     }
   ],
   "activeWave": "dialogs",
@@ -249,11 +237,12 @@
           "source": "hh.ru",
           "category": "editorial",
           "categoryLabel": "Редактура / Копирайтинг",
-          "status": "hr_interest",
-          "action": "HR Ирина: «У вас интересное резюме. Мы свяжемся с вами для дальнейших действий»",
-          "note": "",
-          "applyUrl": "https://hh.ru/vacancy/140275709",
-          "applyLabel": "↗️ Открыть вакансию на hh.ru",
+          "status": "interview",
+          "action": "Статус «Собеседование» от HR Ирины — ждём следующий контакт.",
+          "note": "Скрининг пройден (СЗ/ИП: да, РФ: да, ниша здоровья: да). HR Ирина перевела в Собеседование, ждём контакт.",
+          "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891444096",
+          "applyLabel": "💬 Открыть чат на hh.ru",
+          "postUrl": "https://hh.ru/vacancy/140275709",
           "check": "Удалёнка РФ (hh remote) · Тексты и статьи для онлайн-школы · Отклик на hh.ru (якорь #articles)",
           "letter": "Добрый день! Откликаюсь на вакансию копирайтера в онлайн Академию.\n\nПишу живые, понятные и вовлекающие тексты (статьи, посты, рассылки, прогревающие материалы) — без канцелярита и шаблонной «нейросетевой» интонации. Умею аккуратно работать с экспертной фактурой, сохранять доверительный тон и стабильно сдавать объёмы по графику.\n\nПодборка текстовых и редакционных работ:\nhttps://duongdinhbaouimq34317-cpu.github.io/content-vitrina/#articles\n\nРаботаю удалённо, готов выполнить тестовое задание. Telegram: @Eugene_Urman."
         },
@@ -280,9 +269,9 @@
           "source": "hh.ru",
           "category": "editorial",
           "categoryLabel": "Редактура / Копирайтинг",
-          "status": "action",
-          "action": "Пройти ИИ-скрининг в чате hh.ru (вопрос про стаж копирайтером / контент-менеджером)",
-          "note": "",
+          "status": "screening",
+          "action": "ИИ-скрининг hh пройден, ответы переданы работодателю — ждём фидбек HR.",
+          "note": "ИИ-скрининг пройден: стаж 5 лет, англ. чтение средний, опыт IT/B2B: да, LinkedIn: нет, но быстро освою. Ответы у работодателя.",
           "applyUrl": "https://hh.ru/applicant/resumes?dl_command=open_chat&chat_id=5891445020",
           "applyLabel": "💬 Открыть чат на hh.ru",
           "postUrl": "https://hh.ru/vacancy/139905283",
